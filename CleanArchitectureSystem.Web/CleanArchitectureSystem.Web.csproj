@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="C:\Users\luis_\Downloads\CleanArchitectureSystem\CleanArchitectureSystem\CleanArchitectureSystem.Application\CleanArchitectureSystem.Application.csproj" />
+    <ProjectReference Include="C:\Users\luis_\Downloads\CleanArchitectureSystem\CleanArchitectureSystem\CleanArchitectureSystem.Infrastructure\CleanArchitectureSystem.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Controllers\Almacen\" />
+    <Folder Include="Models\Almacen\" />
+    <Folder Include="Models\Compras\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
+  </ItemGroup>
+
+</Project>

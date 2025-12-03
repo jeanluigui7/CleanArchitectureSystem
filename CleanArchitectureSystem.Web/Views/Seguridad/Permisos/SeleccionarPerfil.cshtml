@@ -1,0 +1,22 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Seleccionar perfil";
+    var perfiles = ViewBag.Perfiles as List<SelectListItem>;
+}
+
+<h2>Selección de perfil</h2>
+
+<form asp-action="EditarMenus" asp-controller="Permisos" method="get">
+    <div class="mb-3">
+        <label class="form-label">Perfil</label>
+        <select name="idPerfil" class="form-select" required>
+            <option value="">-- Seleccione un perfil --</option>
+            @foreach (var p in perfiles)
+            {
+                <option value="@p.Value">@p.Text</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Editar permisos</button>
+</form>

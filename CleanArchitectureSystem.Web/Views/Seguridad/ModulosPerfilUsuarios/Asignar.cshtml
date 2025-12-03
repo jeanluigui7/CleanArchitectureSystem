@@ -1,0 +1,45 @@
+﻿@model CleanArchitectureSystem.Web.Models.Seguridad.ModulosPerfilUsuarios.AsignarModuloPerfilUsuarioViewModel
+
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Asignar módulo y perfil a usuario";
+    var perfiles = ViewBag.Perfiles as List<SelectListItem>;
+    var modulos = ViewBag.Modulos as List<SelectListItem>;
+    var usuarioNombre = ViewBag.UsuarioNombre as string;
+}
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+
+<h2>Asignar módulo y perfil a @usuarioNombre</h2>
+
+<form asp-action="Asignar" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="IdUsuario" />
+
+    <div class="mb-3">
+        <label asp-for="IdPerfil" class="form-label"></label>
+        <select asp-for="IdPerfil" asp-items="perfiles" class="form-select">
+            <option value="">-- Seleccione perfil --</option>
+        </select>
+        <span asp-validation-for="IdPerfil" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="IdModulo" class="form-label"></label>
+        <select asp-for="IdModulo" asp-items="modulos" class="form-select">
+            <option value="">-- Seleccione módulo --</option>
+        </select>
+        <span asp-validation-for="IdModulo" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" asp-route-idUsuario="@Model.IdUsuario" class="btn btn-secondary">Volver</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

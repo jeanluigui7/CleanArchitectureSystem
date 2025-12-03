@@ -1,0 +1,93 @@
+@model CleanArchitectureSystem.Web.Models.Seguridad.LoginViewModel
+
+@{
+    ViewData["Title"] = "Inicio de sesión";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mensaje"]
+    </div>
+}
+<section class="vh-100 login-bg">
+    <div class="container h-100">
+        <div class="row d-flex justify-content-center align-items-center h-100">
+            <div class="col col-xl-10">
+                <div class="card overflow-hidden login-card">
+                    <div class="row g-0">
+                        <div class="col-md-6 col-lg-5 d-none d-md-block">
+                            <img src="~/images/Seguridad.png"
+                                 alt="login" class="img-fluid login-image" />
+                        </div>
+                        <div class="col-md-6 col-lg-7 d-flex align-items-center blur-card">
+                            <div class="card-body p-4 p-lg-5 text-black">
+
+                                <form asp-controller="Autenticacion" asp-action="Login" method="post">
+                                    @Html.AntiForgeryToken()
+
+                                    <div class="mb-5 text-center">
+                                        <img src="~/images/Logo_blanco2.png"
+                                             alt="IESISA"
+                                             class="logo-animado" />
+                                    </div>
+
+                                    <div class="form-outline mb-4 d-flex justify-content-center">
+                                        <div class="login-input-container">
+                                            <div class="input-group">
+                                                <span class="input-group-text rounded-start">
+                                                    <i class="fa fa-user"></i>
+                                                </span>
+                                                <input asp-for="Usuario" class="form-control rounded-end" />
+                                            </div>
+                                            <span asp-validation-for="Usuario"
+                                                  class="text-danger d-block text-start mt-1"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-outline mb-4 d-flex justify-content-center">
+                                        <div class="login-input-container">
+                                            <div class="input-group">
+                                                <span class="input-group-text rounded-start">
+                                                    <i class="fa fa-key fa-fw"></i>
+                                                </span>
+                                                <input asp-for="Contrasena"
+                                                       class="form-control rounded-end" />
+                                            </div>
+                                            <span asp-validation-for="Contrasena"
+                                                  class="text-danger d-block text-start mt-1"></span>
+                                        </div>
+                                    </div>
+
+                                    @if (!string.IsNullOrEmpty(Model.MensajeError))
+                                    {
+                                        <div class="alert alert-danger text-center">
+                                            @Model.MensajeError
+                                        </div>
+                                    }
+
+                                    <div class="form-outline mb-4 d-flex justify-content-center">
+                                        <button class="btn btn-outline-light btn-lg"
+                                                type="submit">
+                                            Iniciar sesión
+                                        </button>
+                                    </div>
+
+                                    <a class="small link-contrast d-block text-center mt-3"
+                                       asp-controller="Autenticacion"
+                                       asp-action="ForgotPassword">
+                                        ¿Ha olvidado su contraseña?
+                                    </a>
+
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<link rel="stylesheet" href="~/css/Autenticacion/login.css" asp-append-version="true" />

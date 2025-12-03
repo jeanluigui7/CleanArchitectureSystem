@@ -1,0 +1,46 @@
+.sidebar {
+    min-height: calc(100vh - 56px); 
+    border-right: 1px solid #dee2e6;
+}
+
+.sidebar-sticky {
+    position: sticky;
+    top: 0.75rem;
+}
+
+.sidebar-link {
+    color: #333;
+    font-weight: 500;
+    padding: 0.55rem 1rem;
+    border-radius: 0.375rem;
+    text-align: left;
+}
+
+    .sidebar-link:hover,
+    .sidebar-link:focus {
+        background-color: #e9ecef;
+        color: #000;
+    }
+
+.btn-toggle {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.sidebar-sublink {
+    font-weight: 400;
+    color: #555;
+}
+
+    .sidebar-sublink:hover,
+    .sidebar-sublink:focus {
+        background-color: #f1f3f5;
+        color: #000;
+    }
+
+@media (max-width: 767.98px) {
+    .sidebar {
+        min-height: auto;
+    }
+}

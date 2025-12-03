@@ -1,0 +1,25 @@
+﻿@model CleanArchitectureSystem.Web.Models.Seguridad.Modulos.ModuloViewModel
+
+@{
+    ViewData["Title"] = "Editar módulo";
+}
+
+<h2>Editar módulo</h2>
+
+<form asp-action="Editar" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="IdModulo" />
+
+    <div class="mb-3">
+        <label asp-for="NombreModulo" class="form-label"></label>
+        <input asp-for="NombreModulo" class="form-control" />
+        <span asp-validation-for="NombreModulo" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

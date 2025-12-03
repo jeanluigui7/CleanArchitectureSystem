@@ -1,0 +1,39 @@
+﻿@model IEnumerable<CleanArchitectureSystem.Web.Models.Seguridad.Modulos.ModuloViewModel>
+@{
+    ViewData["Title"] = "Módulos";
+}
+
+<h2>Módulos</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+
+<p>
+    <a asp-action="Crear" class="btn btn-primary">Nuevo módulo</a>
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.First().NombreModulo)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.NombreModulo</td>
+                <td>
+                    <a asp-action="Editar" asp-route-id="@item.IdModulo" class="btn btn-sm btn-secondary">Editar</a>
+                    <form asp-action="Eliminar" asp-route-id="@item.IdModulo" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

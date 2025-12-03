@@ -1,0 +1,49 @@
+﻿@model IEnumerable<CleanArchitectureSystem.Web.Models.Seguridad.ModulosPerfilUsuarios.ModuloPerfilUsuarioViewModel>
+@{
+    ViewData["Title"] = "Módulos y perfiles por usuario";
+    var idUsuario = (int)ViewBag.IdUsuario;
+    var usuarioNombre = (string)ViewBag.UsuarioNombre;
+}
+
+<h2>Asignaciones de módulos y perfiles - @usuarioNombre</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+
+<p>
+    <a asp-action="Asignar" asp-route-idUsuario="@idUsuario" class="btn btn-primary">Nueva asignación</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Perfil</th>
+            <th>Módulo</th>
+            <th>Activo</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.DescripcionPerfil</td>
+                <td>@item.NombreModulo</td>
+                <td>@item.Activo</td>
+                <td>
+                    @if (item.Activo)
+                    {
+                        <form asp-action="Desactivar" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.IdModuloPerfilUsuario" />
+                            <input type="hidden" name="idUsuario" value="@idUsuario" />
+                            <button type="submit" class="btn btn-sm btn-danger">Desactivar</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

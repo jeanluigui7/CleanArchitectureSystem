@@ -1,0 +1,33 @@
+﻿@model CleanArchitectureSystem.Web.Models.Seguridad.Perfiles.PerfilViewModel
+
+@{
+    ViewData["Title"] = "Crear perfil";
+    var modulos = ViewBag.Modulos as List<SelectListItem>;
+}
+
+<h2>Crear perfil</h2>
+
+<form asp-action="Crear" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="DescripcionPerfil" class="form-label"></label>
+        <input asp-for="DescripcionPerfil" class="form-control" />
+        <span asp-validation-for="DescripcionPerfil" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="IdModulo" class="form-label"></label>
+        <select asp-for="IdModulo" asp-items="modulos" class="form-select">
+            <option value="">-- Seleccione módulo --</option>
+        </select>
+        <span asp-validation-for="IdModulo" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

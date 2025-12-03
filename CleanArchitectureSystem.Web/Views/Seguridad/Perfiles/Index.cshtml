@@ -1,0 +1,44 @@
+﻿@model IEnumerable<CleanArchitectureSystem.Web.Models.Seguridad.Perfiles.PerfilViewModel>
+
+@{
+    ViewData["Title"] = "Perfiles";
+}
+
+<h2>Perfiles</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+
+<p>
+    <a asp-action="Crear" class="btn btn-primary">Nuevo perfil</a>
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Descripción</th>
+            <th>Módulo</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.DescripcionPerfil</td>
+                <td>@item.NombreModulo</td>
+                <td>
+                    <a asp-action="Editar" asp-route-id="@item.IdPerfil" class="btn btn-sm btn-secondary">Editar</a>
+                    <form asp-action="Eliminar" asp-route-id="@item.IdPerfil" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                    <a asp-controller="Permisos" asp-action="EditarMenus" asp-route-idPerfil="@item.IdPerfil"
+                       class="btn btn-sm btn-info">Permisos</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

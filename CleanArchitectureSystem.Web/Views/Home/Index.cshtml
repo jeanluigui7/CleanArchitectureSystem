@@ -1,0 +1,34 @@
+﻿@model CleanArchitectureSystem.Web.Models.Home.HomeIndexViewModel
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="card-title mb-3">
+                Bienvenido al sistema, @Model.NombreCompleto
+            </h2>
+
+            <p class="card-text">
+                <strong>Usuario:</strong> @Model.Usuario<br />
+                @if (!string.IsNullOrEmpty(Model.Correo))
+                {
+                    <strong>Correo:</strong> 
+                    @Model.Correo
+                
+                    <br />
+                }
+                @if (!string.IsNullOrEmpty(Model.Perfil))
+                {
+                    <strong>Perfil:</strong> 
+                    @Model.Perfil
+                
+                    <br />
+                }
+                <strong>Fecha y hora actual:</strong> @Model.FechaHoraActual.ToString("dd/MM/yyyy HH:mm")
+            </p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+﻿@model IEnumerable<CleanArchitectureSystem.Web.Models.Seguridad.Menu.ModuloConMenusViewModel>
+
+<ul class="nav flex-column">
+    @foreach (var modulo in Model)
+    {
+        var hasMenus = modulo.Menus.Any();
+        var collapseId = $"modulo-{modulo.IdModulo}";
+
+        if (!hasMenus)
+        {
+            <li class="nav-item">
+                <a class="nav-link sidebar-link" href="#">
+                    <span>@modulo.NombreModulo</span>
+                </a>
+            </li>
+        }
+        else
+        {
+            <li class="nav-item">
+                <!-- Botón del módulo (padre) -->
+                <button class="nav-link sidebar-link d-flex justify-content-between align-items-center w-100 btn btn-toggle align-items-center rounded collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#@collapseId"
+                        aria-expanded="false">
+                    <span>
+                        <i class="fa-solid fa-folder-closed me-2"></i>
+                        @modulo.NombreModulo
+                    </span>
+                    <i class="fa-solid fa-chevron-down small"></i>
+                </button>
+
+                <!-- Submenús -->
+                <div class="collapse" id="@collapseId">
+                    <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small ms-3">
+                        @foreach (var menu in modulo.Menus.OrderBy(m => m.Orden))
+                        {
+                            <li>
+                                <a class="nav-link sidebar-sublink d-flex align-items-center py-1" href="@menu.Url">
+                                    @if (!string.IsNullOrEmpty(menu.Icono))
+                                    {
+                                        <i class="@menu.Icono me-2"></i>
+                                    }
+                                    <span>@menu.DescripcionMenu</span>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </li>
+        }
+    }
+</ul>

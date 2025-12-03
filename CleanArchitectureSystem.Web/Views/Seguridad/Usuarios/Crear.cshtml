@@ -1,0 +1,66 @@
+﻿@model CleanArchitectureSystem.Web.Models.Seguridad.Usuarios.CrearUsuarioViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Crear usuario";
+    var perfiles = ViewBag.Perfiles as List<SelectListItem>;
+    var modulos = ViewBag.Modulos as List<SelectListItem>;
+}
+
+<h2>Crear usuario</h2>
+
+<form asp-action="Crear" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="NombreCompleto" class="form-label"></label>
+        <input asp-for="NombreCompleto" class="form-control" placeholder="Ingrese nombre completo" />
+        <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Usuario" class="form-label"></label>
+        <input asp-for="Usuario" class="form-control" placeholder="Ingrese usuario" />
+        <span asp-validation-for="Usuario" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Correo" class="form-label"></label>
+        <input asp-for="Correo" class="form-control" placeholder="Ingrese correo" />
+        <span asp-validation-for="Correo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Contrasena" class="form-label"></label>
+        <input asp-for="Contrasena" class="form-control" placeholder="Ingrese contraseña" type="password" />
+        <span asp-validation-for="Contrasena" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="IdPerfil" class="form-label"></label>
+        <select asp-for="IdPerfil" asp-items="perfiles" class="form-select">
+            <option value="">-- Seleccione perfil --</option>
+        </select>
+        <span asp-validation-for="IdPerfil" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="IdModulo" class="form-label"></label>
+        <select asp-for="IdModulo" asp-items="modulos" class="form-select">
+            <option value="">-- Seleccione módulo --</option>
+        </select>
+        <span asp-validation-for="IdModulo" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="NotificarPorCorreo" class="form-check-input" />
+        <label asp-for="NotificarPorCorreo" class="form-check-label"></label>
+    </div>
+
+    <button type="submit" class="btn btn-primary"><i class="fa fa-save me-1"></i>Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary"><i class="fa fa-cancel me-1"></i>Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

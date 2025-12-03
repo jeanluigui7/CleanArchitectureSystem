@@ -1,0 +1,49 @@
+﻿@model CleanArchitectureSystem.Web.Models.Seguridad.Permisos.PermisosPerfilViewModel
+@{
+    ViewData["Title"] = "Permisos de menú";
+}
+@if (TempData["Mensaje"] is string mensaje && !string.IsNullOrWhiteSpace(mensaje))
+{
+    <div class="alert alert-success">
+        @mensaje
+    </div>
+}
+
+<h2>Permisos de menú para @Model.NombrePerfil</h2>
+
+@Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+<form asp-action="EditarMenus" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="IdPerfil" />
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Habilitado</th>
+                <th>Descripción</th>
+                <th>URL</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (var i = 0; i < Model.MenusDisponibles.Count; i++)
+            {
+                var menu = Model.MenusDisponibles[i];
+                var isChecked = Model.IdsMenusSeleccionados.Contains(menu.IdMenu);
+                <tr>
+                    <td>
+                        <input type="checkbox"
+                               name="IdsMenusSeleccionados"
+                               value="@menu.IdMenu"
+                               @(isChecked ? "checked" : "") />
+                    </td>
+                    <td>@menu.DescripcionMenu</td>
+                    <td>@menu.Url</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="SeleccionarPerfil" class="btn btn-secondary">Volver</a>
+</form>

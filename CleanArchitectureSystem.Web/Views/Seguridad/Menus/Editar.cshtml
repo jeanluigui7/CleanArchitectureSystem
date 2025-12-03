@@ -1,0 +1,66 @@
+﻿@model CleanArchitectureSystem.Web.Models.Seguridad.Menus.MenuViewModel
+
+@{
+    ViewData["Title"] = "Editar menú";
+    var modulos = ViewBag.Modulos as List<SelectListItem>;
+    var menusPadre = ViewBag.MenusPadre as List<SelectListItem>;
+}
+
+<h2>Editar menú</h2>
+
+<form asp-action="Editar" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="IdMenu" />
+
+    <div class="mb-3">
+        <label asp-for="DescripcionMenu" class="form-label"></label>
+        <input asp-for="DescripcionMenu" class="form-control" />
+        <span asp-validation-for="DescripcionMenu" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="IdMenuPadre" class="form-label"></label>
+        <select asp-for="IdMenuPadre" asp-items="menusPadre" class="form-select">
+            <option value="">-- Sin padre --</option>
+        </select>
+        <span asp-validation-for="IdMenuPadre" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Url" class="form-label"></label>
+        <input asp-for="Url" class="form-control" />
+        <span asp-validation-for="Url" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Icono" class="form-label"></label>
+        <input asp-for="Icono" class="form-control" />
+        <span asp-validation-for="Icono" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3 form-check">
+        <input asp-for="Badge" class="form-check-input" />
+        <label asp-for="Badge" class="form-check-label"></label>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="IdModulo" class="form-label"></label>
+        <select asp-for="IdModulo" asp-items="modulos" class="form-select">
+            <option value="">-- Seleccione módulo --</option>
+        </select>
+        <span asp-validation-for="IdModulo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Orden" class="form-label"></label>
+        <input asp-for="Orden" class="form-control" />
+        <span asp-validation-for="Orden" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
